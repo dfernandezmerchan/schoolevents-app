@@ -17,4 +17,11 @@ export class EventoService {
       `${environment.apiUrl}/eventos`
     );
   }
+
+  buscarPorId(id: number): Observable<Evento> {
+    return this.http.get<Evento>(
+      `${environment.apiUrl}/eventos/${id}`
+    );
+  }
+
 }
