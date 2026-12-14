@@ -4,15 +4,14 @@
   <ion-item lines="none">
     <ion-avatar slot="start">
       <div class="avatar">
-        {{ evento.organizador.nombre.charAt(0)}}
+        {{ evento.organizador.charAt(0)}}
       </div>
     </ion-avatar>
 
     <ion-label>
       <h2>{{ evento.titulo }}</h2>
       <p>
-        {{evento.organizador.nombre}}
-        {{evento.organizador.apellido1}}
+        {{evento.organizador}}
       </p>
     </ion-label>
 
@@ -22,19 +21,19 @@
   </ion-item>
 
 
-  <!-- Imagen -->
+  <!-- Imagen
   <img
     [src]="evento.imagen"
     alt="Imagen del evento"
   />
-
+  -->
 
   <!-- Información -->
   <ion-card-content>
 
     <h2>{{ evento.titulo }}</h2>
 
-    <p>📍 {{evento.lugar.nombre}}</p>
+    <p>📍 {{ evento.lugar}}</p>
 
     <p>🕐 {{ evento.fechaini | date:'dd/MM/yyyy HH:mm' }} </p>
 
@@ -45,7 +44,7 @@
     <div class="parte-inferior">
 
       <ion-button size="small">
-        {{ evento.categoria.nombre }}
+        {{ evento.categoria }}
       </ion-button>
 
       <ion-button fill="clear" class="boton-corazon">
