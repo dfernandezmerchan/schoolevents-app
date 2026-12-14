@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -12,7 +12,7 @@ import {
 } from "../../componentes/tarjetaeventocomprimida/tarjetaeventocomprimida.component";
 import {HeaderComponent} from "../../componentes/header/header.component";
 import {Evento} from "../../modelos/evento";
-import { eventos } from '../../datos/evento';
+import { EventoService } from '../../servicios/evento.service';
 @Component({
   selector: 'app-miseventos',
   templateUrl: './miseventos.page.html',
@@ -21,9 +21,10 @@ import { eventos } from '../../datos/evento';
 })
 export class MiseventosPage implements OnInit {
 
-  constructor() { }
-  eventos: Evento[] = eventos;
+  private eventoService = inject(EventoService);
 
+  constructor() { }
+  eventos: Evento[] = [];
   ngOnInit() {
   }
 

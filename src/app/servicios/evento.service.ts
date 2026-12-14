@@ -11,17 +11,10 @@ import { environment } from '../../environments/environment';
 export class EventoService {
 
   private http = inject(HttpClient);
+  private url = `${environment.apiUrl}/eventos`;
 
   listarEventos(): Observable<Pagina<Evento>> {
-    return this.http.get<Pagina<Evento>>(
-      `${environment.apiUrl}/eventos`
-    );
-  }
-
-  buscarPorId(id: number): Observable<Evento> {
-    return this.http.get<Evento>(
-      `${environment.apiUrl}/eventos/${id}`
-    );
+    return this.http.get<Pagina<Evento>>(this.url);
   }
 
 }

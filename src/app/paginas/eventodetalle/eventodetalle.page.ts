@@ -1,4 +1,4 @@
-import { Component, OnInit, input } from '@angular/core';
+import {Component, OnInit, input, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -20,7 +20,7 @@ import {
 import { HeaderComponent } from "../../componentes/header/header.component";
 import { FotoeventoComponent } from "../../componentes/fotoevento/fotoevento.component";
 import { Evento } from '../../modelos/evento';
-import { eventos } from "../../datos/evento";
+import { EventoService } from "../../servicios/evento.service";
 import {RouterLink} from "@angular/router";
 
 @Component({
@@ -44,6 +44,8 @@ import {RouterLink} from "@angular/router";
 })
 export class EventodetallePage implements OnInit {
 
+  private eventoService = inject(EventoService);
+
   constructor() {
     addIcons({
       heartOutline,
@@ -60,11 +62,18 @@ export class EventodetallePage implements OnInit {
 
   inscrito = false;
 
-  get evento(): Evento | undefined {
-    return eventos.find(e => e.id === Number(this.id()));
-  }
+  evento?: Evento;
 
   ngOnInit() {
+    this.eventoService.buscarPorId(Number(this.id())).subscribe({
+      next: (respuesta) => {
+        console.log('Evento recibido:', respuesta);
+        this.evento = respuesta;
+      },
+      error: (error) => {
+        console.error('Error al cargar el evento', error);
+      }
+    });
   }
 
   modalAbierto = false;

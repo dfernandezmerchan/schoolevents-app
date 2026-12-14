@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {
   IonContent,
   IonButton,
@@ -19,9 +19,9 @@ import { HeaderComponent } from "../../componentes/header/header.component";
 import { TarjetaeventoComponent } from "../../componentes/tarjetaevento/tarjetaevento.component";
 
 import { Evento } from '../../modelos/evento';
-import { eventos } from '../../datos/evento';
 
 import { RouterLink } from "@angular/router";
+import {EventoService} from "../../servicios/evento.service";
 
 @Component({
   selector: 'app-home',
@@ -43,11 +43,12 @@ import { RouterLink } from "@angular/router";
     RouterLink
   ],
 })
-export class HomePage {
+export class HomePage implements OnInit{
 
-  eventos: Evento[] = eventos;
 
-  eventosFiltrados: Evento[] = eventos;
+  private eventoService = inject(EventoService);
+
+  eventos = signal<Evento[]>([]);
 
   constructor() {
     addIcons({
@@ -56,14 +57,11 @@ export class HomePage {
     });
   }
 
-  buscarEvento(event: any) {
-
-    const texto = event.detail.value.toLowerCase();
-
-    this.eventosFiltrados = this.eventos.filter(evento =>
-      evento.titulo.toLowerCase().includes(texto)
-    );
-
+  ngOnInit() {
+    this.eventoService.listarEventos().subscribe((eventos) => {
+      this.eventos.set(eventos);
+    })
   }
+
 
 }

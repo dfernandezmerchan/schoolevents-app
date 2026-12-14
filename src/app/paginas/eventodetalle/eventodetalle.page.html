@@ -1,6 +1,6 @@
 <app-header titulo="Detalle del evento"></app-header>
 
-<ion-modal [isOpen]="modalAbierto" (didDismiss)="cerrarModal">
+<ion-modal [isOpen]="modalAbierto" (didDismiss)="cerrarModal()">
   <ng-template>
 
     <ion-content class="modal-contenido">
@@ -53,14 +53,13 @@
       <div class="cabecera-evento">
 
         <div class="icono-evento">
-          {{ evento.organizador.nombre.charAt(0) }}
+          {{ evento.organizador.charAt(0) }}
         </div>
 
         <div class="datos-evento">
           <h2>{{ evento.titulo }}</h2>
           <p>
-            {{ evento.organizador.nombre }}
-            {{ evento.organizador.apellido1 }}
+            {{ evento.organizador }}
           </p>
         </div>
 
@@ -70,11 +69,13 @@
 
       </div>
 
-      <!-- Imagen -->
+      <!-- Imagen
       <img
         class="imagen-evento"
         [src]="evento.imagen"
         alt="Imagen del evento">
+
+        -->
 
       <!-- Información -->
       <div class="informacion">
@@ -91,7 +92,7 @@
 
           <div class="lugar">
             <ion-icon name="location"></ion-icon>
-            <span>{{ evento.lugar.nombre }}</span>
+            <span>{{ evento.lugar }}</span>
           </div>
 
 
@@ -110,15 +111,15 @@
           </div>
 
           <div class="lista-cursos">
-            @for (curso of evento.cursos; track curso.id) {
+            @for (curso of evento.cursos; track curso) {
               <span class="curso">
-                {{ curso.nombre }}
+                {{ curso }}
               </span>
             }
           </div>
 
           <div class="numero-plazas">
-            <strong>25</strong>
+            <strong>{{ evento.plazasLibres }}</strong>
             <span>plazas libres</span>
           </div>
 

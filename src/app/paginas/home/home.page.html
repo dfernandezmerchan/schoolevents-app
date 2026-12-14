@@ -22,7 +22,7 @@
   </div>
 
 
-  <ion-segment value="proximos" mode="md">
+  <ion-segment value="proximos" mode="md" (ionChange)="cambiarFiltro($event)">
 
     <ion-segment-button value="proximos">
       <ion-label>Próximos Eventos</ion-label>
