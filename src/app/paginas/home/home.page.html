@@ -13,14 +13,19 @@
   </ion-searchbar>
 
     <ion-button id="click-trigger">Filtrar</ion-button>
+
     <ion-popover trigger="click-trigger" triggerAction="click">
       <ng-template>
-        <ion-button>Categoria1</ion-button>
-        <ion-button>Categoria1</ion-button>
-        <ion-button>Categoria1</ion-button>
-        <ion-button>Categoria1</ion-button>
+        <ion-list>
+          @for (categoria of categorias(); track categoria.id) {
+            <ion-item [button]="true" (click)="cargarEventos(categoria.id)">
+              {{ categoria.nombre }}
+            </ion-item>
+          }
+        </ion-list>
       </ng-template>
     </ion-popover>
+
   </div>
 
 
