@@ -1,7 +1,7 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {IonButton, IonCard, IonCardContent, IonIcon} from "@ionic/angular";
 import { RouterLink } from '@angular/router';
-import {Evento} from "../../modelos/evento";
+import {Evento} from "../../modelos/Evento";
 import {DatePipe} from "@angular/common";
 
 @Component({

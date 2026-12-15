@@ -9,7 +9,7 @@ import {
 } from "@ionic/angular";
 import {RouterLink} from '@angular/router';
 import { Input } from '@angular/core';
-import { Evento } from '../../modelos/evento';
+import { Evento } from '../../modelos/Evento';
 import {DatePipe} from "@angular/common";
 @Component({
   selector: 'app-tarjetaevento',

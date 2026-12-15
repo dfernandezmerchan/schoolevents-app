@@ -8,8 +8,8 @@ import {
   TarjetaeventocomprimidaComponent
 } from "../../componentes/tarjetaeventocomprimida/tarjetaeventocomprimida.component";
 import {HeaderComponent} from "../../componentes/header/header.component";
-import {Evento} from "../../modelos/evento";
-import {eventos} from "../../datos/evento";
+import {Evento} from "../../modelos/Evento";
+
 @Component({
   selector: 'app-calendario-page',
   templateUrl: './calendario.page.html',
@@ -18,19 +18,19 @@ import {eventos} from "../../datos/evento";
 })
 export class CalendarioPage {
 
-  fechaSeleccionada: string = '';
-
-  eventos: Evento[] = eventos;
-
-  get eventosDelDia(): Evento[] {
-    return this.eventos.filter(evento => {
-      const inicio = evento.fechaini.substring(0, 10);
-      const fin = evento.fechafin.substring(0, 10);
-
-      return this.fechaSeleccionada >= inicio &&
-        this.fechaSeleccionada <= fin;
-    });
-  }
+  // fechaSeleccionada: string = '';
+  //
+  // eventos: Evento[] = eventos;
+  //
+  // get eventosDelDia(): Evento[] {
+  //   return this.eventos.filter(evento => {
+  //     const inicio = evento.fechaini.substring(0, 10);
+  //     const fin = evento.fechafin.substring(0, 10);
+  //
+  //     return this.fechaSeleccionada >= inicio &&
+  //       this.fechaSeleccionada <= fin;
+  //   });
+  // }
 
 
 }

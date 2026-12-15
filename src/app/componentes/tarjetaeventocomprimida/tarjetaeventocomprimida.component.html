@@ -2,27 +2,27 @@
   class="tarjeta-comprimida"
   [routerLink]="['/app/eventodetalle', evento.id]">
 
-  <img
-    [src]="evento.imagen"
-    alt="Imagen del evento"
-  />
+<!--  <img-->
+<!--    [src]="evento.imagen"-->
+<!--    alt="Imagen del evento"-->
+<!--  />-->
 
   <ion-card-content>
 
     <div class="cabecera">
       <div>
         <h2>{{ evento.titulo }}</h2>
-        <p>{{ evento.lugar.nombre }}</p>
+        <p>{{ evento.lugar }}</p>
         <p>{{ evento.fechaini | date:'dd/MM/yyyy HH:mm' }}</p>
       </div>
     </div>
 
     <div class="parte-inferior">
       <ion-button size="small">
-        {{ evento.categoria.nombre }}
+        {{ evento.categoria }}
       </ion-button>
 
-      <span>{{ evento.organizador.nombre }}</span>
+      <span>{{ evento.organizador }}</span>
     </div>
 
   </ion-card-content>

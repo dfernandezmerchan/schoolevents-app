@@ -19,8 +19,7 @@ import {
 
 import { HeaderComponent } from "../../componentes/header/header.component";
 import { FotoeventoComponent } from "../../componentes/fotoevento/fotoevento.component";
-import { Evento } from '../../modelos/evento';
-import { eventos } from "../../datos/evento";
+import { Evento } from '../../modelos/Evento';
 import {RouterLink} from "@angular/router";
 
 @Component({
@@ -60,9 +59,9 @@ export class EventodetallePage implements OnInit {
 
   inscrito = false;
 
-  get evento(): Evento | undefined {
-    return eventos.find(e => e.id === Number(this.id()));
-  }
+  // get evento(): Evento | undefined {
+  //   // return eventos.find(e => e.id === Number(this.id()));
+  // }
 
   ngOnInit() {
   }

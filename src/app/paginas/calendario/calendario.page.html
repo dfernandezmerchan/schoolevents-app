@@ -5,32 +5,32 @@
 
 <ion-content [fullscreen]="true">
 
-  <app-calendario
-    (fechaSeleccionada)="fechaSeleccionada = $event">
-  </app-calendario>
+<!--  <app-calendario-->
+<!--    (fechaSeleccionada)="fechaSeleccionada = $event">-->
+<!--  </app-calendario>-->
 
-  <div class="ion-padding">
+<!--  <div class="ion-padding">-->
 
-    @if (fechaSeleccionada) {
+<!--    @if (fechaSeleccionada) {-->
 
-      <h2>Eventos del día</h2>
+<!--      <h2>Eventos del día</h2>-->
 
-      @if (eventosDelDia.length > 0) {
+<!--      @if (eventosDelDia.length > 0) {-->
 
-        @for (evento of eventosDelDia; track evento.id) {
-          <app-tarjetaeventocomprimida
-            [evento]="evento">
-          </app-tarjetaeventocomprimida>
-        }
+<!--        @for (evento of eventosDelDia; track evento.id) {-->
+<!--          <app-tarjetaeventocomprimida-->
+<!--            [evento]="evento">-->
+<!--          </app-tarjetaeventocomprimida>-->
+<!--        }-->
 
-      } @else {
-        <p>No hay eventos para este día.</p>
-      }
+<!--      } @else {-->
+<!--        <p>No hay eventos para este día.</p>-->
+<!--      }-->
 
-    } @else {
-      <p>Selecciona un día para consultar sus eventos.</p>
-    }
+<!--    } @else {-->
+<!--      <p>Selecciona un día para consultar sus eventos.</p>-->
+<!--    }-->
 
-  </div>
+<!--  </div>-->
 
 </ion-content>

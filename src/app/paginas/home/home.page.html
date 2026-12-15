@@ -6,10 +6,12 @@
 
 
   <div class="busquedayfiltros">
-    <ion-searchbar
-      placeholder="Buscar eventos..."
-      (ionInput)="buscarEvento($event)">
-    </ion-searchbar>
+
+  <ion-searchbar
+    placeholder="Buscar eventos..."
+    (ionInput)="buscarEvento($event)">
+  </ion-searchbar>
+
     <ion-button id="click-trigger">Filtrar</ion-button>
     <ion-popover trigger="click-trigger" triggerAction="click">
       <ng-template>
@@ -22,25 +24,28 @@
   </div>
 
 
-  <ion-segment value="proximos" mode="md">
+  <ion-segment
+    value="PUBLICADO"
+    mode="md"
+    (ionChange)="cambiarEstado($event)">
 
-    <ion-segment-button value="proximos">
+    <ion-segment-button value="PUBLICADO">
       <ion-label>Próximos Eventos</ion-label>
     </ion-segment-button>
 
-    <ion-segment-button value="finalizados">
+    <ion-segment-button value="FINALIZADO">
       <ion-label>Finalizados</ion-label>
     </ion-segment-button>
 
   </ion-segment>
 
-  @for (evento of eventosFiltrados; track evento.id) {
+  @for (evento of eventos(); track evento.id) {
     <app-tarjetaevento
       [evento]="evento">
     </app-tarjetaevento>
   }
 
-  @if (eventosFiltrados.length === 0) {
+  @if (eventos().length === 0) {
     <div class="sin-eventos">
       <ion-icon name="search-outline"></ion-icon>
       <h2>No se han encontrado eventos</h2>

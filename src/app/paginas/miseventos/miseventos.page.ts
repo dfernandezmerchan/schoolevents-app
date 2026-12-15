@@ -11,8 +11,7 @@ import {
   TarjetaeventocomprimidaComponent
 } from "../../componentes/tarjetaeventocomprimida/tarjetaeventocomprimida.component";
 import {HeaderComponent} from "../../componentes/header/header.component";
-import {Evento} from "../../modelos/evento";
-import { eventos } from '../../datos/evento';
+import {Evento} from "../../modelos/Evento";
 @Component({
   selector: 'app-miseventos',
   templateUrl: './miseventos.page.html',
@@ -22,7 +21,7 @@ import { eventos } from '../../datos/evento';
 export class MiseventosPage implements OnInit {
 
   constructor() { }
-  eventos: Evento[] = eventos;
+
 
   ngOnInit() {
   }

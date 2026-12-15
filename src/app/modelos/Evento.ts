@@ -1,4 +1,8 @@
 
+export interface RespuestaAPI {
+  content: Evento[];
+}
+
 export interface Evento {
   id: number;
   titulo: string;
