@@ -9,7 +9,7 @@ import {
   IonLabel,
   IonPopover,
   IonFab,
-  IonFabButton, ViewWillEnter
+  IonFabButton, ViewWillEnter, IonSelectOption, IonSelect, IonList, IonItem
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
@@ -22,6 +22,8 @@ import { Evento } from '../../modelos/Evento';
 
 import { RouterLink } from "@angular/router";
 import {Eventoservice} from "../../servicios/eventoservice";
+import {Categoria} from "../../modelos/categoria/Categoria";
+import {CategoriaService} from "../../servicios/categoria/categoriaservice";
 
 @Component({
   selector: 'app-home',
@@ -40,13 +42,20 @@ import {Eventoservice} from "../../servicios/eventoservice";
     IonFab,
     IonFabButton,
     HeaderComponent,
-    RouterLink
+    RouterLink,
+    IonSelectOption,
+    IonSelect,
+    IonList,
+    IonItem
   ],
 })
 export class HomePage implements ViewWillEnter {
 
   eventos = signal<Evento[]>([]);
   ServicioEvento: Eventoservice = inject(Eventoservice);
+
+  categorias = signal<Categoria[]>([]);
+  ServicioCategoria = inject(CategoriaService);
 
   constructor() {
     addIcons({
@@ -57,6 +66,7 @@ export class HomePage implements ViewWillEnter {
 
   ionViewWillEnter(): void {
     this.cargarEventos(undefined, 'PUBLICADO');
+    this.cargarCategorias();
   }
 
   cargarEventos(
@@ -95,6 +105,18 @@ export class HomePage implements ViewWillEnter {
       undefined,
       estado
     );
+  }
+
+  cargarCategorias(): void {
+    this.ServicioCategoria.listarCategorias().subscribe({
+      next: (data) => {
+        console.log('CATEGORÍAS RECIBIDAS:', data);
+        this.categorias.set(data);
+      },
+      error: (error) => {
+        console.error('Error al cargar categorías:', error);
+      }
+    });
   }
 
 }
