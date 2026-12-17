@@ -21,7 +21,7 @@ import { HeaderComponent } from "../../componentes/header/header.component";
 import { FotoeventoComponent } from "../../componentes/fotoevento/fotoevento.component";
 import { Evento } from '../../modelos/Evento';
 import {RouterLink} from "@angular/router";
-import { Eventoservice } from '../../servicios/eventoservice';
+import { Eventoservice } from '../../servicios/Evento/eventoservice';
 
 
 @Component({
