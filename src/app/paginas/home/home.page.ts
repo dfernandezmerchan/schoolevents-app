@@ -54,6 +54,8 @@ export class HomePage implements ViewWillEnter {
 
   categorias = signal<Categoria[]>([]);
   ServicioCategoria = inject(CategoriaService);
+  categoriaSeleccionada = signal<string | null>(null);
+  categoriaIdSeleccionada = signal<number | null>(null);
 
   estadoSeleccionado: string = 'PUBLICADO';
 
@@ -70,12 +72,12 @@ export class HomePage implements ViewWillEnter {
   }
 
   cargarEventos(
-    categoriaid?: number,
+    categoriaid?: number | null,
     estado?: string,
     titulo?: string
   ): void {
 
-    this.ServicioEvento.buscarEventos(categoriaid, estado, titulo).subscribe({
+    this.ServicioEvento.buscarEventos(categoriaid ?? undefined, estado, titulo).subscribe({
       next: (data) => {
         this.eventos.set(data.content);
         console.log(data);
@@ -87,12 +89,15 @@ export class HomePage implements ViewWillEnter {
   }
 
   buscarEvento(event: any): void {
-
     const titulo = event.detail.value;
 
+    console.log('Categoría:', this.categoriaIdSeleccionada());
+    console.log('Estado:', this.estadoSeleccionado);
+    console.log('Título:', titulo);
+
     this.cargarEventos(
-      undefined,
-      undefined,
+      this.categoriaIdSeleccionada(),
+      this.estadoSeleccionado,
       titulo
     );
   }
@@ -101,7 +106,7 @@ export class HomePage implements ViewWillEnter {
     this.estadoSeleccionado = event.detail.value;
 
     this.cargarEventos(
-      undefined,
+      this.categoriaIdSeleccionada(),
       this.estadoSeleccionado
     );
   }
@@ -116,6 +121,13 @@ export class HomePage implements ViewWillEnter {
         console.error('Error al cargar categorías:', error);
       }
     });
+  }
+
+  borrarFiltro(): void {
+    this.categoriaSeleccionada.set(null);
+    this.categoriaIdSeleccionada.set(null);
+
+    this.cargarEventos(undefined, this.estadoSeleccionado);
   }
 
 }

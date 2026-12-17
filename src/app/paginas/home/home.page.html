@@ -18,10 +18,12 @@
       <ng-template>
         <ion-list>
           @for (categoria of categorias(); track categoria.id) {
-            <ion-item [button]="true" (click)="cargarEventos(categoria.id)">
-              {{ categoria.nombre }}
+            <ion-item [button]="true" (click)="categoriaIdSeleccionada.set(categoria.id); categoriaSeleccionada.set(categoria.nombre); cargarEventos(categoria.id, this.estadoSeleccionado)">              {{ categoria.nombre }}
             </ion-item>
           }
+          <ion-item color="danger" [button]="true" (click)="borrarFiltro()">
+            Borrar filtro
+          </ion-item>
         </ion-list>
       </ng-template>
     </ion-popover>
@@ -44,6 +46,9 @@
 
   </ion-segment>
 
+  @if (categoriaSeleccionada()) {
+    <p>Filtro actual: {{ categoriaSeleccionada() }}</p>
+  }
   @for (evento of eventos(); track evento.id) {
     <app-tarjetaevento
       [evento]="evento">
