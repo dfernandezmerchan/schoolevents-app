@@ -23,7 +23,9 @@
         <ion-input
           label="Título del evento"
           labelPlacement="stacked"
-          placeholder="Ej. Fiesta de bienvenida">
+          placeholder="Ej. Fiesta de bienvenida"
+          [(ngModel)]="titulo"
+          name="titulo">
         </ion-input>
       </ion-item>
 
@@ -32,16 +34,19 @@
           label="Descripción"
           labelPlacement="stacked"
           placeholder="Describe brevemente el evento..."
-          rows="4">
+          [rows]="4"
+          [(ngModel)]="descripcion"
+          name="descripcion">
         </ion-textarea>
       </ion-item>
 
       <ion-item>
-        <ion-select label="Estado" labelPlacement="stacked" placeholder="Selecciona un estado">
-          <ion-select-option value="BORRADOR">Borrador</ion-select-option>
-          <ion-select-option value="PUBLICADO">Publicado</ion-select-option>
-          <ion-select-option value="FINALIZADO">Finalizado</ion-select-option>
-          <ion-select-option value="CANCELADO">Cancelado</ion-select-option>
+        <ion-select
+          label="Estado"
+          labelPlacement="stacked"
+          placeholder="Selecciona un estado"
+          [(ngModel)]="estado"
+          name="estado">
         </ion-select>
       </ion-item>
     </div>
@@ -57,7 +62,9 @@
         <ion-input
           type="datetime-local"
           label="Fecha de inicio"
-          labelPlacement="stacked">
+          labelPlacement="stacked"
+          [(ngModel)]="fechaini"
+          name="fechaini">
         </ion-input>
       </ion-item>
 
@@ -65,7 +72,9 @@
         <ion-input
           type="datetime-local"
           label="Fecha de finalización"
-          labelPlacement="stacked">
+          labelPlacement="stacked"
+          [(ngModel)]="fechafin"
+          name="fechafin">
         </ion-input>
       </ion-item>
 
@@ -73,7 +82,9 @@
         <ion-input
           type="datetime-local"
           label="Fecha límite de inscripción"
-          labelPlacement="stacked">
+          labelPlacement="stacked"
+          [(ngModel)]="fechalimite"
+          name="fechalimite">
         </ion-input>
       </ion-item>
     </div>
@@ -89,29 +100,30 @@
         <ion-select
           label="Lugar"
           labelPlacement="stacked"
-          placeholder="Selecciona un lugar">
+          placeholder="Selecciona un lugar"
+          [(ngModel)]="idLugar"
+          name="idLugar">
 
-          <ion-select-option value="1">
-            Salón de actos - Aforo: 200 personas
-          </ion-select-option>
-
-          <ion-select-option value="2">
-            Patio principal - Aforo: 500 personas
-          </ion-select-option>
-
-          <ion-select-option value="3">
-            Aula de informática - Aforo: 30 personas
-          </ion-select-option>
+          <ion-select-option value="1">Salón de actos - Aforo: 200 personas</ion-select-option>
+          <ion-select-option value="2">Patio principal - Aforo: 500 personas</ion-select-option>
+          <ion-select-option value="3">Aula de informática - Aforo: 30 personas</ion-select-option>
 
         </ion-select>
       </ion-item>
 
       <ion-item>
-        <ion-select label="Categoría" labelPlacement="stacked" placeholder="Selecciona una categoría">
+        <ion-select
+          label="Categoría"
+          labelPlacement="stacked"
+          placeholder="Selecciona una categoría"
+          [(ngModel)]="idCategoria"
+          name="idCategoria">
+
           <ion-select-option value="1">Académico</ion-select-option>
           <ion-select-option value="2">Deportivo</ion-select-option>
           <ion-select-option value="3">Cultural</ion-select-option>
           <ion-select-option value="4">Ocio</ion-select-option>
+
         </ion-select>
       </ion-item>
 
@@ -120,7 +132,9 @@
           label="Cursos participantes"
           labelPlacement="stacked"
           placeholder="Selecciona los cursos"
-          [multiple]="true">
+          [multiple]="true"
+          [(ngModel)]="idsCursos"
+          name="idsCursos">
 
           <ion-select-option value="1">1º DAM</ion-select-option>
           <ion-select-option value="2">2º DAM</ion-select-option>

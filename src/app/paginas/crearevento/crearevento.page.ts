@@ -28,6 +28,19 @@ import {
 })
 export class CreareventoPage implements OnInit {
 
+  titulo: string = '';
+  descripcion: string = '';
+  estado: string = 'BORRADOR';
+
+  fechaini: string = '';
+  fechafin: string = '';
+  fechalimite: string = '';
+
+  idLugar: number | null = null;
+  idCategoria: number | null = null;
+  idsCursos: number[] = [];
+
+
   constructor() {
 
     addIcons({
