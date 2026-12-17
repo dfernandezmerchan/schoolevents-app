@@ -1,9 +1,9 @@
 import {Injectable, Service, inject} from '@angular/core';
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Observable} from "rxjs";
-import {PaginaEvento} from "../modelos/PaginaEvento";
-import {Evento} from "../modelos/Evento";
-import {environment} from "../../environments/environment";
+import {PaginaEvento} from "../../modelos/PaginaEvento";
+import {Evento} from "../../modelos/Evento";
+import {EventoRequest} from "../../modelos/Request/eventoRequest";
 
 @Injectable({
   providedIn: 'root'
@@ -45,6 +45,10 @@ export class Eventoservice {
     return this.http.get<Evento>(
       `api/v1/eventos/${id}`
     );
+  }
+
+  crearEvento(evento: EventoRequest): Observable<Evento> {
+    return this.http.post<Evento>('/api/v1/eventos', evento);
   }
 
 }
