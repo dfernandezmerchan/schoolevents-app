@@ -43,8 +43,6 @@ import {CategoriaService} from "../../servicios/categoria/categoriaservice";
     IonFabButton,
     HeaderComponent,
     RouterLink,
-    IonSelectOption,
-    IonSelect,
     IonList,
     IonItem
   ],
@@ -57,6 +55,8 @@ export class HomePage implements ViewWillEnter {
   categorias = signal<Categoria[]>([]);
   ServicioCategoria = inject(CategoriaService);
 
+  estadoSeleccionado: string = 'PUBLICADO';
+
   constructor() {
     addIcons({
       addOutline,
@@ -65,7 +65,7 @@ export class HomePage implements ViewWillEnter {
   }
 
   ionViewWillEnter(): void {
-    this.cargarEventos(undefined, 'PUBLICADO');
+    this.cargarEventos(undefined, this.estadoSeleccionado);
     this.cargarCategorias();
   }
 
@@ -98,12 +98,11 @@ export class HomePage implements ViewWillEnter {
   }
 
   cambiarEstado(event: any): void {
-
-    const estado = event.detail.value;
+    this.estadoSeleccionado = event.detail.value;
 
     this.cargarEventos(
       undefined,
-      estado
+      this.estadoSeleccionado
     );
   }
 
