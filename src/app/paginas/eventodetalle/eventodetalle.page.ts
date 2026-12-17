@@ -1,4 +1,4 @@
-import { Component, OnInit, input } from '@angular/core';
+import {Component, OnInit, input, inject, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -21,6 +21,8 @@ import { HeaderComponent } from "../../componentes/header/header.component";
 import { FotoeventoComponent } from "../../componentes/fotoevento/fotoevento.component";
 import { Evento } from '../../modelos/Evento';
 import {RouterLink} from "@angular/router";
+import { Eventoservice } from '../../servicios/eventoservice';
+
 
 @Component({
   selector: 'app-eventodetalle',
@@ -33,15 +35,20 @@ import {RouterLink} from "@angular/router";
     IonIcon,
     IonButton,
     HeaderComponent,
-    FotoeventoComponent,
     IonModal,
+    FotoeventoComponent,
     IonFab,
     IonFabButton,
     IonFabList,
     RouterLink
+
   ]
 })
-export class EventodetallePage implements OnInit {
+export class EventodetallePage {
+
+  private eventoService = inject(Eventoservice);
+
+  evento = signal<Evento | undefined>(undefined);
 
   constructor() {
     addIcons({
@@ -55,6 +62,25 @@ export class EventodetallePage implements OnInit {
     });
   }
 
+  ionViewWillEnter() {
+    console.log('ID AL ENTRAR:', this.id());
+
+    const idEvento = Number(this.id());
+
+    console.log('ID CONVERTIDO:', idEvento);
+
+    this.eventoService.buscarPorId(idEvento).subscribe({
+      next: (respuesta) => {
+        console.log('EVENTO RECIBIDO:', respuesta);
+        this.evento.set(respuesta);
+        },
+      error: (error) => {
+        console.error('ERROR AL CARGAR:', error);
+      }
+    });
+  }
+
+
   id = input<string>();
 
   inscrito = false;
@@ -63,8 +89,7 @@ export class EventodetallePage implements OnInit {
   //   // return eventos.find(e => e.id === Number(this.id()));
   // }
 
-  ngOnInit() {
-  }
+
 
   modalAbierto = false;
 

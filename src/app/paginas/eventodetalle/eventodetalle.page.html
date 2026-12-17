@@ -44,151 +44,143 @@
 
 
 <ion-content>
+  @if (evento(); as eventoactual) {
 
-<!--  @if (evento) {-->
+    <div class="evento">
 
-<!--    <div class="evento">-->
+      <!-- Título y organizador -->
+      <div class="cabecera-evento">
 
-<!--      &lt;!&ndash; Título y organizador &ndash;&gt;-->
-<!--      <div class="cabecera-evento">-->
+        <div class="icono-evento">
+          {{ eventoactual.organizador }}
+        </div>
 
-<!--        <div class="icono-evento">-->
-<!--          {{ evento.organizador }}-->
-<!--        </div>-->
+        <div class="datos-evento">
+          <h2>{{ eventoactual.titulo }}</h2>
+          <p>
+            {{ eventoactual.organizador }}
+            {{ eventoactual.organizador }}
+          </p>
+        </div>
 
-<!--        <div class="datos-evento">-->
-<!--          <h2>{{ evento.titulo }}</h2>-->
-<!--          <p>-->
-<!--            {{ evento.organizador }}-->
-<!--            {{ evento.organizador }}-->
-<!--          </p>-->
-<!--        </div>-->
+        <ion-button fill="clear" class="boton-corazon">
+          <ion-icon name="heart-outline"></ion-icon>
+        </ion-button>
 
-<!--        <ion-button fill="clear" class="boton-corazon">-->
-<!--          <ion-icon name="heart-outline"></ion-icon>-->
-<!--        </ion-button>-->
+      </div>
 
-<!--      </div>-->
+      <!-- Información -->
+      <div class="informacion">
 
-<!--      &lt;!&ndash; Imagen &ndash;&gt;-->
-<!--&lt;!&ndash;      <img&ndash;&gt;-->
-<!--&lt;!&ndash;        class="imagen-evento"&ndash;&gt;-->
-<!--&lt;!&ndash;        [src]="evento.imagen"&ndash;&gt;-->
-<!--&lt;!&ndash;        alt="Imagen del evento">&ndash;&gt;-->
+        <div class="fila-info">
 
-<!--      &lt;!&ndash; Información &ndash;&gt;-->
-<!--      <div class="informacion">-->
+          <div>
+            <h3>{{ eventoactual.titulo }}</h3>
 
-<!--        <div class="fila-info">-->
+            <p>
+              {{ eventoactual.fechaini | date:'dd/MM/yyyy HH:mm' }}
+            </p>
+          </div>
 
-<!--          <div>-->
-<!--            <h3>{{ evento.titulo }}</h3>-->
-
-<!--            <p>-->
-<!--              {{ evento.fechaini | date:'dd/MM/yyyy HH:mm' }}-->
-<!--            </p>-->
-<!--          </div>-->
-
-<!--          <div class="lugar">-->
-<!--            <ion-icon name="location"></ion-icon>-->
-<!--            <span>{{ evento.lugar }}</span>-->
-<!--          </div>-->
+          <div class="lugar">
+            <ion-icon name="location"></ion-icon>
+            <span>{{ eventoactual.lugar }}</span>
+          </div>
 
 
 
-<!--        </div>-->
+        </div>
 
-<!--        <p class="descripcion">-->
-<!--          {{ evento.descripcion }}-->
-<!--        </p>-->
+        <p class="descripcion">
+          {{ eventoactual.descripcion }}
+        </p>
 
-<!--        <div class="cursos-evento">-->
+        <div class="cursos-evento">
 
-<!--          <div class="titulo-cursos">-->
-<!--            <ion-icon name="people-outline"></ion-icon>-->
-<!--            <span>Cursos participantes</span>-->
-<!--          </div>-->
+          <div class="titulo-cursos">
+            <ion-icon name="people-outline"></ion-icon>
+            <span>Cursos participantes</span>
+          </div>
 
-<!--          <div class="lista-cursos">-->
-<!--            @for (curso of evento.cursos; track curso.id) {-->
-<!--              <span class="curso">-->
-<!--                {{ curso.nombre }}-->
-<!--              </span>-->
-<!--            }-->
-<!--          </div>-->
+          <div class="lista-cursos">
+            @for (curso of eventoactual.cursos; track curso) {
+              <span class="curso">
+                {{ curso }}
+              </span>
+            }
+          </div>
 
-<!--          <div class="numero-plazas">-->
-<!--            <strong>25</strong>-->
-<!--            <span>plazas libres</span>-->
-<!--          </div>-->
+          <div class="numero-plazas">
+            <strong>{{ eventoactual.plazasLibres ?? 0 }}</strong>
+            <span>plazas libres</span>
+          </div>
+        </div>
 
-<!--        </div>-->
+        @if (!inscrito) {
+          <ion-button
+            expand="block"
+            class="boton-inscribirse"
+            (click)="inscribirse()">
+            Inscribirse
+          </ion-button>
+        }
 
-<!--        @if (!inscrito) {-->
-<!--          <ion-button-->
-<!--            expand="block"-->
-<!--            class="boton-inscribirse"-->
-<!--            (click)="inscribirse()">-->
-<!--            Inscribirse-->
-<!--          </ion-button>-->
-<!--        }-->
+        @if (inscrito) {
+          <ion-button
+            expand="block"
+            color="success"
+            class="boton-inscribirse">
+            <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+            ¡Estás inscrito!
+          </ion-button>
 
-<!--        @if (inscrito) {-->
-<!--          <ion-button-->
-<!--            expand="block"-->
-<!--            color="success"-->
-<!--            class="boton-inscribirse">-->
-<!--            <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>-->
-<!--            ¡Estás inscrito!-->
-<!--          </ion-button>-->
+          <ion-button
+            expand="block"
+            fill="outline"
+            class="boton-cancelar"
+            (click)="abrirModal()">
+            Cancelar inscripción
+          </ion-button>
+        }
 
-<!--          <ion-button-->
-<!--            expand="block"-->
-<!--            fill="outline"-->
-<!--            class="boton-cancelar"-->
-<!--            (click)="abrirModal()">-->
-<!--            Cancelar inscripción-->
-<!--          </ion-button>-->
-<!--        }-->
+      </div>
 
-<!--      </div>-->
+      <!-- Fotos -->
+      <div class="seccion-fotos">
 
-<!--      &lt;!&ndash; Fotos &ndash;&gt;-->
-<!--      <div class="seccion-fotos">-->
+        <h3>Fotos del evento</h3>
 
-<!--        <h3>Fotos del evento</h3>-->
+        <div class="galeria-fotos">
+          <app-fotoevento></app-fotoevento>
+          <app-fotoevento></app-fotoevento>
+          <app-fotoevento></app-fotoevento>
+        </div>
 
-<!--        <div class="galeria-fotos">-->
-<!--          <app-fotoevento></app-fotoevento>-->
-<!--          <app-fotoevento></app-fotoevento>-->
-<!--          <app-fotoevento></app-fotoevento>-->
-<!--        </div>-->
+      </div>
 
-<!--      </div>-->
+    </div>
 
-<!--    </div>-->
+  }
 
-<!--  }-->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
 
-<!--  <ion-fab vertical="bottom" horizontal="end" slot="fixed">-->
+    <ion-fab-button>
+      <ion-icon name="people-outline"></ion-icon>
+    </ion-fab-button>
 
-<!--    <ion-fab-button>-->
-<!--      <ion-icon name="people-outline"></ion-icon>-->
-<!--    </ion-fab-button>-->
+    <ion-fab-list side="top">
 
-<!--    <ion-fab-list side="top">-->
+      <ion-fab-button routerLink="/app/listaasistentes">
+        <ion-icon name="checkmark-outline"></ion-icon>
+      </ion-fab-button>
 
-<!--      <ion-fab-button routerLink="/app/listaasistentes">-->
-<!--        <ion-icon name="checkmark-outline"></ion-icon>-->
-<!--      </ion-fab-button>-->
+      <ion-fab-button routerLink="/app/listaespera">
+        <ion-icon name="list-outline"></ion-icon>
+      </ion-fab-button>
 
-<!--      <ion-fab-button routerLink="/app/listaespera">-->
-<!--        <ion-icon name="list-outline"></ion-icon>-->
-<!--      </ion-fab-button>-->
+    </ion-fab-list>
 
-<!--    </ion-fab-list>-->
-
-<!--  </ion-fab>-->
+  </ion-fab>
 
 
 </ion-content>
