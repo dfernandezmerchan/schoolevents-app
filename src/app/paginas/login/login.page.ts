@@ -7,4 +7,9 @@ import { IonContent, IonInput, IonButton, IonRouterLink } from '@ionic/angular';
   styleUrls: ['./login.page.scss'],
   imports: [IonContent, IonInput, IonButton, RouterLink, IonRouterLink],
 })
-export class LoginPage {}
+export class LoginPage {
+
+
+
+
+}
