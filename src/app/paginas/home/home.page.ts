@@ -21,7 +21,7 @@ import { TarjetaeventoComponent } from "../../componentes/tarjetaevento/tarjetae
 import { Evento } from '../../modelos/Evento';
 
 import { RouterLink } from "@angular/router";
-import {Eventoservice} from "../../servicios/eventoservice";
+import {Eventoservice} from "../../servicios/Evento/eventoservice";
 import {Categoria} from "../../modelos/categoria/Categoria";
 import {CategoriaService} from "../../servicios/categoria/categoriaservice";
 
@@ -58,6 +58,7 @@ export class HomePage implements ViewWillEnter {
   categoriaIdSeleccionada = signal<number | null>(null);
 
   estadoSeleccionado: string = 'PUBLICADO';
+  tituloBuscado: string = '';
 
   constructor() {
     addIcons({
@@ -90,10 +91,7 @@ export class HomePage implements ViewWillEnter {
 
   buscarEvento(event: any): void {
     const titulo = event.detail.value;
-
-    console.log('Categoría:', this.categoriaIdSeleccionada());
-    console.log('Estado:', this.estadoSeleccionado);
-    console.log('Título:', titulo);
+    this.tituloBuscado = titulo;
 
     this.cargarEventos(
       this.categoriaIdSeleccionada(),
@@ -107,8 +105,9 @@ export class HomePage implements ViewWillEnter {
 
     this.cargarEventos(
       this.categoriaIdSeleccionada(),
-      this.estadoSeleccionado
-    );
+      this.estadoSeleccionado,
+    this.tituloBuscado
+  );
   }
 
   cargarCategorias(): void {
