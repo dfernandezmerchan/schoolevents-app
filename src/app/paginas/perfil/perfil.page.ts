@@ -11,12 +11,13 @@ import {
 } from '@ionic/angular';
 import {addIcons} from "ionicons";
 import {informationCircleOutline, logOutOutline, moonOutline, notificationsOutline} from "ionicons/icons";
+import {HeaderComponent} from "../../componentes/header/header.component";
 
 @Component({
   selector: 'app-perfil',
   templateUrl: './perfil.page.html',
   styleUrls: ['./perfil.page.scss'],
-  imports: [IonContent, CommonModule, FormsModule, IonRouterLink, RouterLink, IonToggle, IonIcon, IonList, IonItem, IonLabel]
+  imports: [IonContent, CommonModule, FormsModule, IonRouterLink, RouterLink, IonToggle, IonIcon, IonList, IonItem, IonLabel, HeaderComponent]
 })
 export class PerfilPage {
 
