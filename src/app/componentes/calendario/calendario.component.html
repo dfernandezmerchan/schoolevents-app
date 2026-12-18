@@ -1,5 +1,22 @@
+
+<div class="cabecera-calendario">
+
+  <ion-button fill="clear" (click)="mesAnterior()">
+    <ion-icon name="chevron-back-outline"></ion-icon>
+  </ion-button>
+
+  <h2>{{ mes }}/{{ anio }}</h2>
+
+  <ion-button fill="clear" (click)="mesSiguiente()">
+    <ion-icon name="chevron-forward-outline"></ion-icon>
+  </ion-button>
+
+</div>
+
 <ion-datetime
   presentation="date"
+  [firstDayOfWeek]="1"
+  [value]="fechaCalendario"
   (ionChange)="seleccionarFecha($event)"
   [highlightedDates]="fechasConEventos">
 </ion-datetime>

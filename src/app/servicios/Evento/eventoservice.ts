@@ -42,10 +42,20 @@ export class Eventoservice {
   }
 
   buscarPorId(id: number): Observable<Evento> {
-    return this.http.get<Evento>(
-      `api/v1/eventos/${id}`
-    );
+    return this.http.get<Evento>(`api/v1/eventos/${id}`);
   }
+
+  buscarEventosCalendario(mes: number, anio: number): Observable<Evento[]> {
+
+    let params = new HttpParams();
+
+    params = params.set('mes', mes);
+    params = params.set('anio', anio);
+
+    return this.http.get<Evento[]>('/api/v1/eventos/calendario', { params });
+  }
+
+
 
   crearEvento(evento: EventoRequest): Observable<Evento> {
     return this.http.post<Evento>('/api/v1/eventos', evento);

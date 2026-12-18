@@ -1,36 +1,41 @@
-
 <ion-header>
   <app-header titulo="Calendario"></app-header>
 </ion-header>
 
 <ion-content [fullscreen]="true">
 
-<!--  <app-calendario-->
-<!--    (fechaSeleccionada)="fechaSeleccionada = $event">-->
-<!--  </app-calendario>-->
+  <h2>PADRE: {{ mesActual() }}/{{ anioActual() }}</h2>
 
-<!--  <div class="ion-padding">-->
+  <app-calendario
+    [eventos]="eventos"
+    [mes]="mesActual()"
+    [anio]="anioActual()"
+    (cambioMes)="cambiarMes($event)"
+    (fechaSeleccionada)="fechaSeleccionada = $event">
+  </app-calendario>
 
-<!--    @if (fechaSeleccionada) {-->
+  <div class="ion-padding">
 
-<!--      <h2>Eventos del día</h2>-->
+    @if (fechaSeleccionada) {
 
-<!--      @if (eventosDelDia.length > 0) {-->
+      <h2>Eventos del día</h2>
 
-<!--        @for (evento of eventosDelDia; track evento.id) {-->
-<!--          <app-tarjetaeventocomprimida-->
-<!--            [evento]="evento">-->
-<!--          </app-tarjetaeventocomprimida>-->
-<!--        }-->
+      @if (eventosDelDia.length > 0) {
 
-<!--      } @else {-->
-<!--        <p>No hay eventos para este día.</p>-->
-<!--      }-->
+        @for (evento of eventosDelDia; track evento.id) {
+          <app-tarjetaeventocomprimida
+            [evento]="evento">
+          </app-tarjetaeventocomprimida>
+        }
 
-<!--    } @else {-->
-<!--      <p>Selecciona un día para consultar sus eventos.</p>-->
-<!--    }-->
+      } @else {
+        <p>No hay eventos para este día.</p>
+      }
 
-<!--  </div>-->
+    } @else {
+      <p>Selecciona un día para consultar sus eventos.</p>
+    }
+
+  </div>
 
 </ion-content>
