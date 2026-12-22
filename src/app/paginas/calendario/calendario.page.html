@@ -6,12 +6,7 @@
 
   <h2>PADRE: {{ mesActual() }}/{{ anioActual() }}</h2>
 
-  <app-calendario
-    [eventos]="eventos"
-    [mes]="mesActual()"
-    [anio]="anioActual()"
-    (cambioMes)="cambiarMes($event)"
-    (fechaSeleccionada)="fechaSeleccionada = $event">
+  <app-calendario>
   </app-calendario>
 
   <div class="ion-padding">

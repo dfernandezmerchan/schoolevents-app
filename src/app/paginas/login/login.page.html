@@ -12,23 +12,24 @@
     <div class="formulario">
 
       <ion-input
-        label="Correo electrónico"
+        label="Nombre de usuario"
         labelPlacement="floating"
-        type="email"
-        fill="outline">
+        type="text"
+        fill="outline"
+        [(ngModel)]="username">
       </ion-input>
 
       <ion-input
         label="Contraseña"
         labelPlacement="floating"
         type="password"
-        fill="outline">
+        fill="outline"
+        [(ngModel)]="password">
       </ion-input>
 
       <ion-button
         expand="block"
-        routerLink="/app/home"
-        routerDirection="root">
+        (click)="iniciarSesion()">
         Entrar
       </ion-button>
 

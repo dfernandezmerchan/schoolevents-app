@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import {authGuard} from "./autentificacion/guard/auth.guard";
 export const routes: Routes = [
   {
     path: '',
@@ -13,6 +14,7 @@ export const routes: Routes = [
 
   {
     path: 'app',
+    canActivate: [authGuard],
     loadComponent: () => import('./paginas/tabs/tabs.page').then(m => m.TabsPage),
     children: [
       {
