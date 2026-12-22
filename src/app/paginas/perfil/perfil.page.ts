@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, inject, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -12,6 +12,8 @@ import {
 import {addIcons} from "ionicons";
 import {informationCircleOutline, logOutOutline, moonOutline, notificationsOutline} from "ionicons/icons";
 import {HeaderComponent} from "../../componentes/header/header.component";
+import {UsuarioService} from "../../servicios/usuario/usuario-service";
+import {Usuario} from "../../modelos/Usuario/Usuario";
 
 @Component({
   selector: 'app-perfil',
@@ -20,6 +22,9 @@ import {HeaderComponent} from "../../componentes/header/header.component";
   imports: [IonContent, CommonModule, FormsModule, IonRouterLink, RouterLink, IonToggle, IonIcon, IonList, IonItem, IonLabel, HeaderComponent]
 })
 export class PerfilPage {
+
+  usuario = signal<Usuario | null>(null);
+  private usuarioService = inject(UsuarioService);
 
   constructor() {
     addIcons({
@@ -30,6 +35,20 @@ export class PerfilPage {
     });
   }
 
+  ionViewWillEnter() {
+    this.usuarioService.obtenerPerfil().subscribe({
+      next: (respuesta) => {
+        this.usuario.set(respuesta);
+
+        document.documentElement.classList.toggle(
+          'ion-palette-dark',
+          respuesta.modoOscuro
+        );
+      },
+      error: (error) => console.error('Error al cargar el perfil:', error)
+    });
+  }
+
   isEditing = false;
 
   toggleEdit(): void {
@@ -37,8 +56,21 @@ export class PerfilPage {
   }
 
   cambiarTema(evento: ToggleCustomEvent) {
-    const activado = evento.detail.checked; // true si el interruptor está encendido
-    document.documentElement.classList.toggle('ion-palette-dark', activado);
+    const activado = evento.detail.checked;
+
+    this.usuarioService.actualizarModoOscuro(activado).subscribe({
+      next: (respuesta) => {
+        this.usuario.set(respuesta);
+
+        document.documentElement.classList.toggle(
+          'ion-palette-dark',
+          respuesta.modoOscuro
+        );
+      },
+      error: (error) => {
+        console.error('Error al guardar el modo oscuro:', error);
+      }
+    });
   }
 
 }

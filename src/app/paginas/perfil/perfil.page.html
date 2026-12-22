@@ -6,19 +6,19 @@
 
     <!-- Avatar -->
     <div class="avatar">
-      D
+      {{ usuario()?.nombre?.charAt(0) }}
     </div>
 
     <!-- Datos del usuario -->
-    <h2>Daniel Fernández</h2>
-    <p>daniel&#64;schoolevents.es</p>
+    <h2>{{ usuario()?.nombre }} {{ usuario()?.apellido1 }} {{ usuario()?.apellido2 }}</h2>
+    <p>{{ usuario()?.email }}</p>
 
     <!-- Estadísticas -->
     <div class="estadisticas">
 
       <div>
-        <strong>2º</strong>
-        <span>DAM</span>
+        <strong>{{ usuario()?.curso || '-' }}</strong>
+        <span>Curso</span>
       </div>
 
       <div>
@@ -55,6 +55,7 @@
 
       <ion-toggle
         slot="end"
+        [checked]="usuario()?.modoOscuro ?? false"
         (ionChange)="cambiarTema($event)">
       </ion-toggle>
 

@@ -10,7 +10,7 @@
     <p>Completa la información para organizar un nuevo evento.</p>
   </div>
 
-  <form>
+  <form (ngSubmit)="crearEvento()">
 
     <!-- INFORMACIÓN GENERAL -->
     <div class="seccion">
@@ -172,7 +172,7 @@
 
     <!-- BOTONES -->
     <div class="botones">
-      <ion-button expand="block" color="primary" type="button">
+      <ion-button expand="block" color="primary" type="submit">
         <ion-icon name="add-circle-outline" slot="start"></ion-icon>
         Crear evento
       </ion-button>
