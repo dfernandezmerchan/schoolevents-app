@@ -39,16 +39,6 @@
           name="descripcion">
         </ion-textarea>
       </ion-item>
-
-      <ion-item>
-        <ion-select
-          label="Estado"
-          labelPlacement="stacked"
-          placeholder="Selecciona un estado"
-          [(ngModel)]="estado"
-          name="estado">
-        </ion-select>
-      </ion-item>
     </div>
 
     <!-- FECHAS -->
@@ -104,9 +94,11 @@
           [(ngModel)]="idLugar"
           name="idLugar">
 
-          <ion-select-option value="1">Salón de actos - Aforo: 200 personas</ion-select-option>
-          <ion-select-option value="2">Patio principal - Aforo: 500 personas</ion-select-option>
-          <ion-select-option value="3">Aula de informática - Aforo: 30 personas</ion-select-option>
+          @for (lugar of lugares(); track lugar.id) {
+            <ion-select-option [value]="lugar.id">
+              {{ lugar.nombre }} - Aforo: {{ lugar.aforomaximo }} personas
+            </ion-select-option>
+          }
 
         </ion-select>
       </ion-item>
@@ -119,10 +111,11 @@
           [(ngModel)]="idCategoria"
           name="idCategoria">
 
-          <ion-select-option value="1">Académico</ion-select-option>
-          <ion-select-option value="2">Deportivo</ion-select-option>
-          <ion-select-option value="3">Cultural</ion-select-option>
-          <ion-select-option value="4">Ocio</ion-select-option>
+          @for (categoria of categorias(); track categoria.id) {
+            <ion-select-option [value]="categoria.id">
+              {{ categoria.nombre }}
+            </ion-select-option>
+          }
 
         </ion-select>
       </ion-item>
@@ -136,10 +129,11 @@
           [(ngModel)]="idsCursos"
           name="idsCursos">
 
-          <ion-select-option value="1">1º DAM</ion-select-option>
-          <ion-select-option value="2">2º DAM</ion-select-option>
-          <ion-select-option value="3">1º DAW</ion-select-option>
-          <ion-select-option value="4">2º DAW</ion-select-option>
+          @for (curso of cursos(); track curso.id) {
+            <ion-select-option [value]="curso.id">
+              {{ curso.nombre }}
+            </ion-select-option>
+          }
 
         </ion-select>
       </ion-item>
