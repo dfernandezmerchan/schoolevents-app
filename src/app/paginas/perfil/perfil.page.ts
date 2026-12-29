@@ -15,6 +15,7 @@ import {HeaderComponent} from "../../componentes/header/header.component";
 import {UsuarioService} from "../../servicios/usuario/usuario-service";
 import {Usuario} from "../../modelos/Usuario/Usuario";
 import {AuthService} from "../../servicios/autenticacion/auth-service";
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-perfil',
@@ -28,6 +29,7 @@ export class PerfilPage {
   private usuarioService = inject(UsuarioService);
   private router = inject(Router);
   private authService = inject(AuthService);
+  private alertController = inject(AlertController);
 
   constructor() {
     addIcons({
@@ -76,9 +78,28 @@ export class PerfilPage {
     });
   }
 
-  cerrarSesion() {
-    this.authService.cerrarSesion();
-    this.router.navigateByUrl('/login', { replaceUrl: true });
+  async cerrarSesion() {
+
+    const alerta = await this.alertController.create({
+      header: 'Cerrar sesión',
+      message: '¿Estás seguro de que quieres cerrar sesión?',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel'
+        },
+        {
+          text: 'Cerrar sesión',
+          role: 'confirm',
+          handler: () => {
+            this.authService.cerrarSesion();
+            this.router.navigateByUrl('/login', { replaceUrl: true });
+          }
+        }
+      ]
+    });
+
+    await alerta.present();
   }
 
 }
