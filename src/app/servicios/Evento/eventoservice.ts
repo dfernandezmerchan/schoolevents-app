@@ -55,8 +55,6 @@ export class Eventoservice {
     return this.http.get<Evento[]>('/api/v1/eventos/calendario', { params });
   }
 
-
-
   crearEvento(evento: EventoRequest): Observable<Evento> {
     return this.http.post<Evento>('/api/v1/eventos', evento);
   }

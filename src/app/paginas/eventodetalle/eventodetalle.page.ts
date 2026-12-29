@@ -22,6 +22,8 @@ import { FotoeventoComponent } from "../../componentes/fotoevento/fotoevento.com
 import { Evento } from '../../modelos/Evento';
 import {RouterLink} from "@angular/router";
 import { Eventoservice } from '../../servicios/Evento/eventoservice';
+import { InscripcionService } from '../../servicios/inscripcion/inscripcionservice';
+import { UsuarioService } from '../../servicios/usuario/usuario-service';
 
 
 @Component({
@@ -47,6 +49,8 @@ import { Eventoservice } from '../../servicios/Evento/eventoservice';
 export class EventodetallePage {
 
   private eventoService = inject(Eventoservice);
+  private inscripcionService = inject(InscripcionService);
+  private usuarioService = inject(UsuarioService);
 
   evento = signal<Evento | undefined>(undefined);
 
@@ -67,6 +71,25 @@ export class EventodetallePage {
 
     const idEvento = Number(this.id());
 
+    this.inscripcionService.misInscripciones().subscribe({
+      next: (respuesta) => {
+        console.log('ID DEL EVENTO ACTUAL:', idEvento);
+        console.log('MIS INSCRIPCIONES:', respuesta);
+
+        const existe = respuesta.some(
+          inscripcion => inscripcion.idEvento === idEvento &&
+            inscripcion.estado !== 'CANCELADA'
+        );
+
+        console.log('¿ESTÁ INSCRITO?:', existe);
+
+        this.inscrito.set(existe);
+      },
+      error: (error) => {
+        console.error('ERROR AL CONSULTAR INSCRIPCIONES:', error);
+      }
+    });
+
     console.log('ID CONVERTIDO:', idEvento);
 
     this.eventoService.buscarPorId(idEvento).subscribe({
@@ -83,31 +106,65 @@ export class EventodetallePage {
 
   id = input<string>();
 
-  inscrito = false;
-
-  // get evento(): Evento | undefined {
-  //   // return eventos.find(e => e.id === Number(this.id()));
-  // }
-
-
-
-  modalAbierto = false;
+  inscrito = signal(false);
+  modalAbierto = signal(false);
 
   inscribirse() {
-    this.inscrito = true;
+    const idEvento = Number(this.id());
+
+    this.usuarioService.obtenerPerfil().subscribe({
+      next: (usuario) => {
+        const datos = {
+          idEvento: idEvento,
+          idUsuario: usuario.id,
+          estado: null
+        };
+
+        this.inscripcionService.inscribirse(datos).subscribe({
+          next: (respuesta) => {
+            console.log('INSCRIPCIÓN REALIZADA:', respuesta);
+            this.inscrito.set(true);
+          },
+          error: (error) => {
+            console.error('ERROR AL INSCRIBIRSE:', error);
+          }
+        });
+      },
+      error: (error) => {
+        console.error('ERROR AL OBTENER USUARIO:', error);
+      }
+    });
   }
 
   abrirModal() {
-    this.modalAbierto = true;
+    this.modalAbierto.set(true);
   }
 
   cerrarModal() {
-    this.modalAbierto = false;
+    this.modalAbierto.set(false);
   }
 
   cancelarInscripcion() {
-    this.inscrito = false;
-    this.modalAbierto = false;
+    const idEvento = Number(this.id());
+
+    this.usuarioService.obtenerPerfil().subscribe({
+      next: (usuario) => {
+        this.inscripcionService.cancelarInscripcion(idEvento, usuario.id).subscribe({
+          next: () => {
+            console.log('INSCRIPCIÓN CANCELADA');
+
+            this.inscrito.set(false);
+            this.modalAbierto.set(false);
+          },
+          error: (error) => {
+            console.error('ERROR AL CANCELAR INSCRIPCIÓN:', error);
+          }
+        });
+      },
+      error: (error) => {
+        console.error('ERROR AL OBTENER USUARIO:', error);
+      }
+    });
   }
 
 }

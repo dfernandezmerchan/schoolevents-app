@@ -1,6 +1,6 @@
 <app-header titulo="Detalle del evento"></app-header>
 
-<ion-modal [isOpen]="modalAbierto" (didDismiss)="cerrarModal">
+<ion-modal [isOpen]="modalAbierto()" (didDismiss)="cerrarModal()">
   <ng-template>
 
     <ion-content class="modal-contenido">
@@ -116,7 +116,7 @@
           </div>
         </div>
 
-        @if (!inscrito) {
+        @if (!inscrito()) {
           <ion-button
             expand="block"
             class="boton-inscribirse"
@@ -125,7 +125,7 @@
           </ion-button>
         }
 
-        @if (inscrito) {
+        @if (inscrito()) {
           <ion-button
             expand="block"
             color="success"
