@@ -11,6 +11,7 @@
 
     <!-- Datos del usuario -->
     <h2>{{ usuario()?.nombre }} {{ usuario()?.apellido1 }} {{ usuario()?.apellido2 }}</h2>
+    <p>{{ usuario()?.username }}</p>
     <p>{{ usuario()?.email }}</p>
 
     <!-- Estadísticas -->
@@ -109,8 +110,7 @@
     <ion-item
       [button]="true"
       class="salir"
-      routerLink="/login"
-      routerDirection="root">
+      (click)="cerrarSesion()">
 
       <ion-icon
         slot="start"

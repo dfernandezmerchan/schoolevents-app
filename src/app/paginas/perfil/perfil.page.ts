@@ -1,7 +1,7 @@
 import {Component, inject, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {
   IonContent,
   IonIcon, IonItem, IonLabel, IonList,
@@ -14,6 +14,7 @@ import {informationCircleOutline, logOutOutline, moonOutline, notificationsOutli
 import {HeaderComponent} from "../../componentes/header/header.component";
 import {UsuarioService} from "../../servicios/usuario/usuario-service";
 import {Usuario} from "../../modelos/Usuario/Usuario";
+import {AuthService} from "../../servicios/autenticacion/auth-service";
 
 @Component({
   selector: 'app-perfil',
@@ -25,6 +26,8 @@ export class PerfilPage {
 
   usuario = signal<Usuario | null>(null);
   private usuarioService = inject(UsuarioService);
+  private router = inject(Router);
+  private authService = inject(AuthService);
 
   constructor() {
     addIcons({
@@ -71,6 +74,11 @@ export class PerfilPage {
         console.error('Error al guardar el modo oscuro:', error);
       }
     });
+  }
+
+  cerrarSesion() {
+    this.authService.cerrarSesion();
+    this.router.navigateByUrl('/login', { replaceUrl: true });
   }
 
 }

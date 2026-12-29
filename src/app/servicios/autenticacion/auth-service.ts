@@ -35,4 +35,8 @@ export class AuthService {
   isAuthenticated(): boolean {
     return this.obtenerToken() !== null;
   }
+
+  cerrarSesion(): void {
+    localStorage.removeItem('token');
+  }
 }
