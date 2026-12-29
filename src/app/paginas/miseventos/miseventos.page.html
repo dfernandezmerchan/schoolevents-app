@@ -1,53 +1,23 @@
-<app-header titulo = "Mis Eventos"></app-header>
+<app-header titulo="Mis Eventos"></app-header>
 
 <ion-content>
 
-<!--  <div class="contenedor-mis-eventos">-->
+  <div class="lista-eventos">
 
-<!--    &lt;!&ndash; Resumen &ndash;&gt;-->
-<!--    <div class="resumen">-->
+    @for (evento of eventos(); track evento.id) {
+      <app-tarjetaevento
+        [evento]="evento">
+      </app-tarjetaevento>
+    }
 
-<!--      <div class="resumen-item">-->
-<!--        <div>-->
-<!--          <h2>3</h2>-->
-<!--          <p>Inscripciones</p>-->
-<!--        </div>-->
-<!--      </div>-->
+    @if (eventos().length === 0) {
+      <div class="sin-eventos">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <h2>No tienes eventos</h2>
+        <p>Cuando te inscribas en algún evento, aparecerá aquí.</p>
+      </div>
+    }
 
-<!--      <div class="resumen-item">-->
-
-<!--        <div>-->
-<!--          <h2>4</h2>-->
-<!--          <p>Favoritos</p>-->
-<!--        </div>-->
-<!--      </div>-->
-
-<!--    </div>-->
-
-<!--    &lt;!&ndash; Selector de secciones &ndash;&gt;-->
-<!--    <ion-segment value="inscripciones" mode="md">-->
-
-<!--      <ion-segment-button value="inscripciones">-->
-<!--        <ion-label>Inscripciones</ion-label>-->
-<!--      </ion-segment-button>-->
-
-<!--      <ion-segment-button value="favoritos">-->
-<!--        <ion-label>Favoritos</ion-label>-->
-<!--      </ion-segment-button>-->
-
-<!--    </ion-segment>-->
-
-<!--    &lt;!&ndash; Tarjetas de prueba &ndash;&gt;-->
-<!--    <div class="lista-eventos">-->
-
-<!--      @for (evento of eventos; track evento.id) {-->
-<!--        <app-tarjetaeventocomprimida-->
-<!--          [evento]="evento">-->
-<!--        </app-tarjetaeventocomprimida>-->
-<!--      }-->
-
-<!--    </div>-->
-
-<!--  </div>-->
+  </div>
 
 </ion-content>
