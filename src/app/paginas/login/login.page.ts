@@ -40,6 +40,9 @@ export class LoginPage {
 
     });
 
+    this.username = '';
+    this.password = '';
+
   }
 
 }
