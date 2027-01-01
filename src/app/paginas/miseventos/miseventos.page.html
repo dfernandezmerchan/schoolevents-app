@@ -1,21 +1,53 @@
+
 <app-header titulo="Mis Eventos"></app-header>
 
 <ion-content>
 
+  <ion-segment
+    [value]="estadoSeleccionado()"
+    mode="md"
+    (ionChange)="cambiarEstado($event)">
+
+    <ion-segment-button value="CONFIRMADA">
+      <ion-label>Inscrito</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="EN_ESPERA">
+      <ion-label>Lista de espera</ion-label>
+    </ion-segment-button>
+
+  </ion-segment>
+
   <div class="lista-eventos">
 
-    @for (evento of eventos(); track evento.id) {
-      <app-tarjetaevento
-        [evento]="evento">
-      </app-tarjetaevento>
-    }
+    @if (estadoSeleccionado() === 'CONFIRMADA') {
 
-    @if (eventos().length === 0) {
-      <div class="sin-eventos">
-        <ion-icon name="calendar-outline"></ion-icon>
-        <h2>No tienes eventos</h2>
-        <p>Cuando te inscribas en algún evento, aparecerá aquí.</p>
-      </div>
+      @for (evento of eventosInscrito(); track evento.id) {
+        <app-tarjetaevento [evento]="evento"></app-tarjetaevento>
+      }
+
+      @if (eventosInscrito().length === 0) {
+        <div class="sin-eventos">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <h2>No tienes inscripciones confirmadas</h2>
+          <p>Aquí aparecerán los eventos en los que tienes plaza.</p>
+        </div>
+      }
+
+    } @else {
+
+      @for (evento of eventosEnEspera(); track evento.id) {
+        <app-tarjetaevento [evento]="evento"></app-tarjetaevento>
+      }
+
+      @if (eventosEnEspera().length === 0) {
+        <div class="sin-eventos">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <h2>No estás en ninguna lista de espera</h2>
+          <p>Aquí aparecerán los eventos en los que estás esperando una plaza.</p>
+        </div>
+      }
+
     }
 
   </div>

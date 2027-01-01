@@ -23,7 +23,7 @@ import {TarjetaeventoComponent} from "../../componentes/tarjetaevento/tarjetaeve
   selector: 'app-miseventos',
   templateUrl: './miseventos.page.html',
   styleUrls: ['./miseventos.page.scss'],
-  imports: [IonContent, CommonModule, FormsModule, HeaderComponent, TarjetaeventoComponent, IonIcon]
+  imports: [IonContent, CommonModule, FormsModule, HeaderComponent, TarjetaeventoComponent, IonIcon, IonSegment, IonSegmentButton, IonLabel]
 })
 export class MiseventosPage {
 
@@ -32,16 +32,30 @@ export class MiseventosPage {
 
   eventos = signal<Evento[]>([]);
   inscripciones = signal<InscripcionResponse[]>([]);
+  eventosInscrito = signal<Evento[]>([]);
+  eventosEnEspera = signal<Evento[]>([]);
+
+  estadoSeleccionado = signal('CONFIRMADA');
+
+  cambiarEstado(evento: any) {
+    if (evento.detail.value) {
+      this.estadoSeleccionado.set(evento.detail.value);
+    }
+  }
 
   cargarMisEventos() {
     this.eventos.set([]);
     this.inscripciones.set([]);
+    this.eventosInscrito.set([]);
+    this.eventosEnEspera.set([]);
 
     this.inscripcionService.misInscripciones().subscribe({
       next: (respuesta) => {
 
         const activas = respuesta.filter(
-          inscripcion => inscripcion.estado !== 'CANCELADA'
+          inscripcion =>
+            inscripcion.estado === 'CONFIRMADA' ||
+            inscripcion.estado === 'EN_ESPERA'
         );
 
         this.inscripciones.set(activas);
@@ -50,6 +64,12 @@ export class MiseventosPage {
           this.eventoService.buscarPorId(inscripcion.idEvento).subscribe({
             next: (evento) => {
               this.eventos.update(lista => [...lista, evento]);
+
+              if (inscripcion.estado === 'CONFIRMADA') {
+                this.eventosInscrito.update(lista => [...lista, evento]);
+              } else if (inscripcion.estado === 'EN_ESPERA') {
+                this.eventosEnEspera.update(lista => [...lista, evento]);
+              }
             },
             error: (error) => {
               console.error('ERROR AL CARGAR EL EVENTO:', error);
