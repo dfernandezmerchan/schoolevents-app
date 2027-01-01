@@ -129,9 +129,17 @@
           <ion-button
             expand="block"
             color="success"
-            class="boton-inscribirse">
-            <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
-            ¡Estás inscrito!
+            class="boton-inscribirse"
+            [disabled]="true">
+
+            @if (estadoInscripcion() === 'CONFIRMADA') {
+              <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+              ¡Estás inscrito!
+            } @else if (estadoInscripcion() === 'EN_ESPERA') {
+              <ion-icon name="time-outline" slot="start"></ion-icon>
+              En lista de espera
+            }
+
           </ion-button>
 
           <ion-button
@@ -141,6 +149,18 @@
             (click)="abrirModal()">
             Cancelar inscripción
           </ion-button>
+        }
+
+        @if (estadoInscripcion() === 'CONFIRMADA') {
+          <div class="estado-inscripcion confirmada">
+            <p>¡Estás inscrito! Tu plaza está confirmada.</p>
+          </div>
+        }
+
+        @if (estadoInscripcion() === 'EN_ESPERA') {
+          <div class="estado-inscripcion espera">
+            <p>Estás en lista de espera. Te avisaremos si consigues una plaza.</p>
+          </div>
         }
 
       </div>

@@ -53,6 +53,10 @@ export class EventodetallePage {
   private usuarioService = inject(UsuarioService);
 
   evento = signal<Evento | undefined>(undefined);
+  estadoInscripcion = signal<string | null>(null);
+  id = input<string>();
+  inscrito = signal(false);
+  modalAbierto = signal(false);
 
   constructor() {
     addIcons({
@@ -76,14 +80,18 @@ export class EventodetallePage {
         console.log('ID DEL EVENTO ACTUAL:', idEvento);
         console.log('MIS INSCRIPCIONES:', respuesta);
 
-        const existe = respuesta.some(
+        const inscripcionActual = respuesta.find(
           inscripcion => inscripcion.idEvento === idEvento &&
             inscripcion.estado !== 'CANCELADA'
         );
 
-        console.log('¿ESTÁ INSCRITO?:', existe);
-
-        this.inscrito.set(existe);
+        if (inscripcionActual) {
+          this.inscrito.set(true);
+          this.estadoInscripcion.set(inscripcionActual.estado);
+        } else {
+          this.inscrito.set(false);
+          this.estadoInscripcion.set(null);
+        }
       },
       error: (error) => {
         console.error('ERROR AL CONSULTAR INSCRIPCIONES:', error);
@@ -104,10 +112,7 @@ export class EventodetallePage {
   }
 
 
-  id = input<string>();
 
-  inscrito = signal(false);
-  modalAbierto = signal(false);
 
   inscribirse() {
     const idEvento = Number(this.id());
@@ -124,6 +129,8 @@ export class EventodetallePage {
           next: (respuesta) => {
             console.log('INSCRIPCIÓN REALIZADA:', respuesta);
             this.inscrito.set(true);
+            this.estadoInscripcion.set(respuesta.estado);
+            this.actualizarPlazasLibres(idEvento);
           },
           error: (error) => {
             console.error('ERROR AL INSCRIBIRSE:', error);
@@ -155,6 +162,9 @@ export class EventodetallePage {
 
             this.inscrito.set(false);
             this.modalAbierto.set(false);
+
+            this.actualizarPlazasLibres(idEvento);
+            this.estadoInscripcion.set(null);
           },
           error: (error) => {
             console.error('ERROR AL CANCELAR INSCRIPCIÓN:', error);
@@ -163,6 +173,26 @@ export class EventodetallePage {
       },
       error: (error) => {
         console.error('ERROR AL OBTENER USUARIO:', error);
+      }
+    });
+  }
+
+  actualizarPlazasLibres(idEvento: number) {
+    this.eventoService.buscarPorId(idEvento).subscribe({
+      next: (respuesta) => {
+        this.evento.update(eventoActual => {
+          if (!eventoActual) {
+            return eventoActual;
+          }
+
+          return {
+            ...eventoActual,
+            plazasLibres: respuesta.plazasLibres
+          };
+        });
+      },
+      error: (error) => {
+        console.error('ERROR AL ACTUALIZAR LAS PLAZAS:', error);
       }
     });
   }
